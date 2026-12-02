@@ -94,7 +94,7 @@
             used.add(item.filename);
         }
 
-        if (mobile && !details.rowsOnMobile) {
+        if (mobile) {
             const names = [...new Set([
                 details.lead,
                 ...(details.topPair ? [...details.topPair.stack, details.topPair.poster] : []),
@@ -105,13 +105,9 @@
                 const item = byName.get(name);
                 if (!item) continue;
                 item.picture.removeAttribute("style");
-                sizePicture(item, 1, width * (details.mobileImageWidths?.[name] ?? 1));
+                sizePicture(item, 1, width);
                 const row = document.createElement("div");
                 row.className = "gallery-row";
-                if (details.mobileImageWidths?.[name] !== undefined) {
-                    row.style.width = `${details.mobileImageWidths[name] * 100}%`;
-                    row.style.margin = name === details.mobileLeftAlignedImage ? `0 0 0 ${details.rowLeftInset * 100}%` : "0 auto";
-                }
                 row.append(item.picture);
                 fragment.append(row);
             }
@@ -263,7 +259,7 @@
                         ratio: 1 / children.reduce((sum, child) => sum + 1 / child.ratio, 0)
                     };
                 }).filter(item => item && !used.has(item.filename));
-                if (mobile && !details.rowsOnMobile) {
+                if (mobile) {
                     for (const item of items) appendRow([item], details.fullWidthRows ? 1 : Math.min(1, availableHeight * .85 * item.ratio / width));
                 } else {
                     const ratioSum = items.reduce((sum, item) => sum + item.ratio, 0);
