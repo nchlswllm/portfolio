@@ -55,7 +55,7 @@
         if (dimensions) {
             img.width = dimensions.w;
             img.height = dimensions.h;
-            for (const format of ["avif", "webp"]) {
+            for (const format of (detailsFor(image.id).originalImages?.includes(image.image) ? [] : ["avif", "webp"])) {
                 const source = document.createElement("source");
                 source.type = `image/${format}`;
                 source.srcset = dimensions.tiers.map(width =>
@@ -94,9 +94,10 @@
             used.add(item.filename);
         }
 
-        if (mobile) {
+        if (mobile && !details.rowsOnMobile) {
             const names = [...new Set([
                 details.lead,
+                ...(details.topPair ? [...details.topPair.stack, details.topPair.poster] : []),
                 ...(details.rows || []).flat(Infinity),
                 ...pictures.map(item => item.filename)
             ].filter(Boolean))];
@@ -104,9 +105,13 @@
                 const item = byName.get(name);
                 if (!item) continue;
                 item.picture.removeAttribute("style");
-                sizePicture(item, 1, width);
+                sizePicture(item, 1, width * (details.mobileImageWidths?.[name] ?? 1));
                 const row = document.createElement("div");
                 row.className = "gallery-row";
+                if (details.mobileImageWidths?.[name] !== undefined) {
+                    row.style.width = `${details.mobileImageWidths[name] * 100}%`;
+                    row.style.margin = name === details.mobileLeftAlignedImage ? `0 0 0 ${details.rowLeftInset * 100}%` : "0 auto";
+                }
                 row.append(item.picture);
                 fragment.append(row);
             }
@@ -114,6 +119,33 @@
             return;
         }
 
+        if (details.sideBySide) {
+            const config = details.sideBySide;
+            const left = byName.get(config.left);
+            const right = config.right.map(name => byName.get(name)).filter(Boolean);
+            if (left && right.length) {
+                const row = document.createElement("div");
+                row.className = "gallery-row";
+                row.style.gap = `${config.gap}px`;
+                row.style.justifyContent = "center";
+                row.style.alignItems = "center";
+                sizePicture(left, config.width, width);
+                row.append(left.picture);
+                const stack = document.createElement("div");
+                stack.className = "gallery-stack";
+                stack.style.width = `${config.width * 100}%`;
+                stack.style.display = "flex";
+                stack.style.flexDirection = "column";
+                for (const item of right) {
+                    sizePicture(item, 1, width * config.width);
+                    stack.append(item.picture);
+                }
+                row.append(stack);
+                fragment.append(row);
+                gallery.replaceChildren(fragment);
+                return;
+            }
+        }
         let rowNumber = 0;
         function appendRow(items, fraction = 1) {
             if (!items.length) return;
@@ -142,18 +174,35 @@
             if (rowWidth !== undefined && (details.rowAlignments?.[rowNumber] || details.rowAlign) !== "left") {
                 element.style.marginLeft = "auto";
                 element.style.marginRight = "auto";
+            } else if (rowWidth !== undefined && details.rowLeftInset !== undefined) {
+                element.style.marginLeft = `${details.rowLeftInset * 100}%`;
+            }
+            if (details.rowEndInsets?.[rowNumber]) {
+                element.style.width = `calc(${fraction * 100}% - ${details.rowEndInsets[rowNumber]}px)`;
+                element.style.marginLeft = `${(1 - fraction) * 50}%`;
+                element.style.marginRight = "0";
             }
             if (inset) element.style.padding = `${inset}px`;
             const gap = details.rowGaps?.[rowNumber] ?? (details.gapPt || 0) * 4 / 3;
             element.style.gap = `${gap}px`;
+            if (gap && details.preserveRowImageSize?.includes(rowNumber)) {
+                element.style.width = `calc(${fraction * 100}% + ${gap * (items.length - 1)}px)`;
+            }
             if (details.gapPt) element.style.marginBottom = `${details.gapPt * 4 / 3}px`;
             if (details.rowBottomGaps?.[rowNumber]) element.style.marginBottom = `${details.rowBottomGaps[rowNumber]}px`;
             const ratioSum = items.reduce((sum, item) => sum + item.ratio, 0);
             for (const item of items) {
                 const share = item.ratio / ratioSum;
                 const totalGap = gap * (items.length - 1);
-                sizePicture(item, share, width * fraction - totalGap - inset * 2);
+                sizePicture(item, share * (details.imageScales?.[item.filename] || 1), width * fraction - totalGap - inset * 2);
                 if (gap) item.picture.style.width = `calc(${share * 100}% - ${totalGap * share}px)`;
+                if (details.imageScales?.[item.filename]) {
+                    item.picture.style.width = `calc((${share * 100}% - ${totalGap * share}px) * ${details.imageScales[item.filename]})`;
+                }
+                if (details.imageVerticalOffsets?.[item.filename] !== undefined) {
+                    item.picture.style.position = "relative";
+                    item.picture.style.top = `${details.imageVerticalOffsets[item.filename]}px`;
+                }
                 element.append(item.picture);
             }
             fragment.append(element);
@@ -163,7 +212,32 @@
             const headerHeight = viewer.querySelector(".viewer-header").offsetHeight;
             const viewportHeight = Math.min(viewer.clientHeight, window.visualViewport?.height || window.innerHeight);
             const availableHeight = Math.max(1, viewportHeight - headerHeight - 56);
-            const lead = byName.get(details.lead);
+            if (details.topPair) {
+                const config = details.topPair;
+                const poster = byName.get(config.poster);
+                const stackItems = config.stack.map(name => byName.get(name)).filter(Boolean);
+                if (poster && stackItems.length) {
+                    const row = document.createElement("div");
+                    row.className = "gallery-row";
+                    row.style.justifyContent = "center";
+                    row.style.alignItems = "center";
+                    row.style.gap = `${config.gap}px`;
+                    row.style.marginBottom = "24px";
+                    const stack = document.createElement("div");
+                    stack.className = "gallery-stack";
+                    stack.style.width = `${config.stackWidth * 100}%`;
+                    stack.style.display = "flex";
+                    stack.style.flexDirection = "column";
+                    for (const item of stackItems) {
+                        sizePicture(item, 1, width * config.stackWidth);
+                        stack.append(item.picture);
+                    }
+                    const posterWidth = Math.min(width * .4, Math.max(1, viewportHeight - headerHeight) * poster.ratio * .8);
+                    sizePicture(poster, posterWidth / width, width);
+                    row.append(stack, poster.picture);
+                    fragment.append(row);
+                }
+            }            const lead = byName.get(details.lead);
             if (lead) appendRow([lead], details.fullWidthRows ? 1 : Math.min(1, availableHeight * lead.ratio / width));
 
             for (const names of details.rows || []) {
@@ -189,7 +263,7 @@
                         ratio: 1 / children.reduce((sum, child) => sum + 1 / child.ratio, 0)
                     };
                 }).filter(item => item && !used.has(item.filename));
-                if (mobile) {
+                if (mobile && !details.rowsOnMobile) {
                     for (const item of items) appendRow([item], details.fullWidthRows ? 1 : Math.min(1, availableHeight * .85 * item.ratio / width));
                 } else {
                     const ratioSum = items.reduce((sum, item) => sum + item.ratio, 0);
@@ -199,6 +273,10 @@
 
             const trailingNames = (details.trailingRows || []).flat();
             const supporting = pictures.filter(item => !used.has(item.filename) && !trailingNames.includes(item.filename));
+            if (details.supportingOrder) supporting.sort((a, b) => {
+                const rank = item => { const i = details.supportingOrder.indexOf(item.filename); return i < 0 ? Infinity : i; };
+                return rank(a) - rank(b);
+            });
             const assigned = new Set();
             const units = [];
             for (const item of supporting) {
@@ -209,7 +287,8 @@
                 units.push({ items, ratio: 1 / items.reduce((sum, value) => sum + 1 / value.ratio, 0) });
             }
             const widestRatio = Math.max(1, ...units.map(unit => unit.ratio));
-            const height = Math.min(mobile ? Infinity : width * .55, availableHeight * .85,
+            const referenceRatio = details.supportingSizeReference?.reduce((sum, name) => sum + (byName.get(name)?.ratio || 0), 0);
+            const height = details.fillSupportingRow ? (width - (details.supportingGap || 0) * (units.length - 1) + units.reduce((sum, unit) => sum + (unit.items.length > 1 ? ((details.stackGap || 0) * (unit.items.length - 1) + (details.stackInset?.top || 0) + (details.stackInset?.bottom || 0)) * unit.ratio - (details.stackInset?.left || 0) : 0), 0)) / units.reduce((sum, unit) => sum + unit.ratio, 0) : referenceRatio ? Math.min(availableHeight * .85, width / referenceRatio) : Math.min(mobile ? Infinity : width * .55, availableHeight * .85,
                 width / (details.supportingSingleRow ? Math.max(1, units.reduce((sum, unit) => sum + unit.ratio, 0)) : widestRatio));
             const stackGap = details.stackGap || 0;
             const stackInset = details.stackInset || { left: 0, top: 0, bottom: 0 };
@@ -223,12 +302,18 @@
                 const element = document.createElement("div");
                 element.className = "gallery-row";
                 element.style.width = `${Math.min(1, rowWidth / width) * 100}%`;
+                if ((details.spreadSupportingRow || details.fillSupportingRow) && row.length > 1) {
+                    element.style.width = "100%";
+                    if (details.fillSupportingRow) element.style.gap = `${details.supportingGap || 0}px`;
+                }
                 for (const unit of row) {
                     const unitWidth = widthForUnit(unit);
+                    const baseWidth = (details.spreadSupportingRow || details.fillSupportingRow) && row.length > 1 ? width : rowWidth;
                     if (unit.items.length === 1) {
                         const item = unit.items[0];
-                        sizePicture(item, unitWidth / rowWidth, rowWidth);
-                        item.picture.style.marginLeft = `${unit.gapBefore || 0}px`;
+                        sizePicture(item, unitWidth / baseWidth, baseWidth);
+                        item.picture.style.marginLeft = details.spreadSupportingRow && unit === row[1] ? "auto" : `${unit.gapBefore || 0}px`;
+                        item.picture.style.marginRight = details.spreadSupportingRow && unit === row[1] ? "auto" : "";
                         item.picture.style.marginTop = `${details.supportingImageSizes?.[item.filename]?.top || 0}px`;
                         item.picture.style.alignSelf = details.supportingImageSizes?.[item.filename]?.center ? "center" : "";
                         element.append(item.picture);
@@ -240,7 +325,7 @@
                         stack.style.gap = `${stackGap}px`;
                         stack.style.boxSizing = "border-box";
                         stack.style.padding = `${stackInset.top}px 0 ${stackInset.bottom}px ${stackInset.left}px`;
-                        stack.style.width = `${unitWidth / rowWidth * 100}%`;
+                        stack.style.width = `${unitWidth / baseWidth * 100}%`;
                         for (const item of unit.items) {
                             sizePicture(item, 1, unitWidth - stackInset.left);
                             stack.append(item.picture);

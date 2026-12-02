@@ -3,11 +3,29 @@
 // Optional layout settings: order (filenames), layout: "single", compact (filenames),
 // and focal: { image, left: [filenames], right: [filenames] }.
 const projectIndexOrder = [
-    "halfway_crooks", "poster_design", "offprint_concept", "run_club",
-    "boeven", "sketchbook", "oil_paintings", "album_covers", "akira",
-    "yoshitomo_nara", "helix_motors", "film"
+    "fleur", "photobook", "offprint_concept", "poster_design", "halfway_crooks",
+    "run_club", "album_covers", "sketchbook", "oil_paintings", "boeven",
+    "akira", "helix_motors", "yoshitomo_nara"
 ];
 const projectDetails = {
+    fleur: {
+        title: "Fleur", caption: "A concept book featuring original illustrations and layout design by Nicholas Miller, 2026.",
+        layout: "viewport-rows", rowsOnMobile: true,
+        rowWidths: { 1: .595, 2: .595, 3: .595 },
+        rowGaps: { 1: 10 }, rowEndInsets: { 1: 5 },
+        rows: [
+            ["fleur_00.jpg", "fleur_02.jpg"],
+            ["fleur_spread_1_final.png"],
+            ["fleur_spread_2_final.png"]
+        ]
+    },
+    photobook: {
+        title: "PhotoBook", caption: "Photo book of film I've taken over the years.", layout: "viewport-rows",
+        rowWidths: { 1: .3, 2: .595, 3: .595, 4: .595, 5: .595 },
+        rowAlignments: { 1: "left" }, rowLeftInset: .2025, mobileLeftAlignedImage: "cover_01.png",
+        mobileImageWidths: { "cover_01.png": .3, "pg1-2.png": .595, "pg3-4.png": .595, "pg5-6.png": .595, "pg7-8.png": .595 },
+        rows: [["cover_01.png"], ["pg1-2.png"], ["pg3-4.png"], ["pg5-6.png"], ["pg7-8.png"]]
+    },
     run_club: {
         title: "Run Club",
         layout: "viewport-rows",
@@ -20,17 +38,17 @@ const projectDetails = {
     },
     halfway_crooks: {
         title: "Halfway Crooks",
-        trimTopImages: ["chcl.png", "menu_front.png", "menu_back.png"],
+        trimTopImages: ["menu_front.png", "menu_back.png"],
         rowGaps: { 4: 24 },
-        supportingImageSizes: { "chcl.png": { scale: .7225, center: true } },
-        supportingSingleRow: true,
-        trailingRows: [["menu_front.png", "menu_back.png"]],
+        supportingSingleRow: true, fillSupportingRow: true,
+        supportingOrder: ["stammtisch-green.webp", "stammtisch-1.webp", "menu_front.png", "menu_back.png"],
+        supportingGap: 10,
         layout: "viewport-rows",
         stackGap: 24,
-        stackInset: { left: 24, top: 24, bottom: 24 },
+        stackInset: { left: 0, top: 24, bottom: 24 },
         order: [
             "FUNday_.webp", "stammtisch-green.webp", "stammtisch-1.webp",
-            "staff_show_digital_01.webp", "roast_dinner_card_1080x1920.webp",
+            "staff_show_digital_01.webp",
             "ig_post_final_czechbeerdays.webp", "ig_post_final_czechbeerdays_events.webp",
             "trivia_flyer_1080x1350_color.webp", "Eurovision_Poster.webp"
         ],
@@ -42,30 +60,15 @@ const projectDetails = {
     },
     boeven: {
         title: "Boeven",
-        rowStackScale: .7,
-        rowWidths: { 1: .5, 2: .4, 3: .8, 4: .8 },
-        rowAlignments: { 1: "center", 2: "center", 3: "center", 4: "center" },
-        rowGaps: { 3: 32 },
-        viewportRow: 1,
-        viewportRows: [2, 3, 4],
-        viewportRowAlignments: { 2: "flex-start", 3: "flex-start", 4: "flex-start" },
-        viewportRowScale: .8,
-        rowBottomGaps: { 1: 24, 2: 24 },
-        rowAlign: "left",
         credit: "Made in collaboration with Emma Freymann of Family Brothers.",
         layout: "viewport-rows",
-        fullWidthRows: true,
-        rows: [
-            [["boevenbartype.webp", "HC_Building.webp"]],
-            ["boeven_poster_final.webp"],
-            ["Holiday_Hours_November.webp", "Holiday_Hours_December.webp"],
-            ["Boeven_Menu_example.webp", "Boeven_Menu_example_back.webp"]
-        ],
-        order: [
-            "boeven_poster_final.webp", "boevenbartype.webp", "HC_Building.webp",
-            "Holiday_Hours_November.webp", "Holiday_Hours_December.webp"
-        ],
-        stacks: [["boevenbartype.webp", "HC_Building.webp"]],
+        topPair: { stack: ["boevenbartype.webp", "HC_Building.webp"], poster: "boeven_poster_final.webp", stackWidth: .35, gap: 24 },
+        rowWidths: { 1: .8 }, rowGaps: { 1: 10 },
+        imageScales: { "Boeven_Menu_example.webp": 1.2, "Boeven_Menu_example_back.webp": 1.2 },
+        imageVerticalOffsets: { "Boeven_Menu_example.webp": -40, "Boeven_Menu_example_back.webp": -40 },
+        originalImages: ["Boeven_Menu_example.webp", "Boeven_Menu_example_back.webp"],
+        rows: [["Holiday_Hours_November.webp", "Holiday_Hours_December.webp", "Boeven_Menu_example.webp", "Boeven_Menu_example_back.webp"]],
+        order: ["boevenbartype.webp", "HC_Building.webp", "boeven_poster_final.webp", "Holiday_Hours_November.webp", "Holiday_Hours_December.webp", "Boeven_Menu_example.webp", "Boeven_Menu_example_back.webp"]
     },
     akira: {
         title: "Akira",
@@ -90,8 +93,6 @@ const projectDetails = {
         title: "Sketchbook", caption: "Sketchbook scans 4 u.", width: .7,
         order: ["nicholas_scan01.webp", "nicholas_scan03.webp", "nicholas_scan04.webp", "nicholas_scan06.webp", "drawingspread.png"]
     },
-    elsewhere_brewing: { title: "Elsewhere Brewing", width: .5 },
-    tattoo_flash: { title: "Tattoo Flash", year: "2026", rowInsets: { 2: 24 }, rowGaps: { 2: 24 } },
     helix_motors: {
         title: "Helix Motors",
         year: "2022-2023",
@@ -111,13 +112,14 @@ const projectDetails = {
     album_covers: { title: "Album Covers" },
     offprint_concept: {
         title: "Offprint Concept",
+        sideBySide: { left: "offprintbitmaponbitmap jpg.webp", right: ["offprintdetails-02 jpg.webp", "offprint_TYPE.webp"], width: .375, gap: 50 },
+        mobileImageWidths: { "offprintbitmaponbitmap jpg.webp": .375, "offprintdetails-02 jpg.webp": .375, "offprint_TYPE.webp": .375 },
         year: "2024",
         caption: "Offprint concept poster w/ custom typography details. 2024",
         blendImages: ["offprintdetails-02 jpg.webp", "offprint_TYPE.webp"]
     },
     throneroom: { title: "Throne Room" },
     valiantmarketing_concept: { title: "Valiant Marketing Concept" },
-    film: { title: "Film" },
     snappingdogs: { title: "Snapping Dogs" },
     oil_paintings: {
         title: "Oil Paintings", year: "2025", layout: "viewport-rows",

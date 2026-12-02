@@ -1,10 +1,5 @@
 const projects = [
     {
-        id: "halfway_crooks", image: "chcl.png",
-        metadata: { name: "Halfway Crooks CHCL", year: "2025" },
-        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
-    },
-    {
         id: "halfway_crooks", image: "menu_front.png",
         metadata: { name: "Halfway Crooks Menu Front", year: "2025" },
         transform: { scale: 400, x: 0, y: 0, rotation: 0 }
@@ -220,25 +215,6 @@ const projects = [
     scale: 395,
     x: 2916.160658133121,
     y: 5978.703396290533,
-    rotation: 1
-}
-        
-    },
-    {
-        id: "halfway_crooks",
-        image: "roast_dinner_card_1080x1920.webp",
-
-        metadata: {
-            name: "Roast Dinner Special Card",
-            type: "Print",
-            tools: ["Illustrator", "Photoshop", "InDesign",
-            ],
-            year: "2025"
-        },
-        transform: {
-    scale: 300,
-    x: 4162.521292790879,
-    y: 8061.540575226319,
     rotation: 1
 }
         
@@ -527,23 +503,6 @@ const projects = [
 }
     },
     {
-        id: "elsewhere_brewing",
-        image: "ElsewhereMenupaper.webp",
-
-        metadata: {
-            name: "Elsewhere Brewing Draft List",
-            type: "Print",
-            tools: ["Illustrator", "Photoshop", "InDesign"],
-            year: "2023"
-        },
-        transform: {
-    scale: 373.0132639576822,
-    x: 3286.3916856119977,
-    y: 5049.603708,
-    rotation: 0
-}
-    },
-    {
         id: "poster_design",
         image: "ExhibitionPoster.webp",
 
@@ -557,23 +516,6 @@ const projects = [
     scale: 394.6709650460095,
     x: 3595.0606050460747,
     y: 3675.4438046726245,
-    rotation: 0
-}
-    },
-    {
-        id: "tattoo_flash",
-        image: "flash_carousel.webp",
-
-        metadata: {
-            name: "Tattoo Flash Carousel",
-            type: "Instagram Post",
-            tools: ["Illustrator", "Photoshop", "Procreate"],
-            year: "2026"
-        },
-        transform: {
-    scale: 1401.0808864114686,
-    x: 7691.044457062973,
-    y: 5134.637485146017,
     rotation: 0
 }
     },
@@ -677,23 +619,6 @@ const projects = [
     x: 6549.986648639337,
     y: 3675.4438046726245,
     rotation: 0
-}
-    },
-    {
-        id: "tattoo_flash",
-        image: "how_to_book.webp",
-
-        metadata: {
-            name: "How To Book A Tattoo",
-            type: "Instagram Post",
-            tools: ["Illustrator", "Photoshop", "InDesign", "Procreate"],
-            year: "2026"
-        },
-        transform: {
-    scale: 344.74175935610583,
-    x: 6300.626266987176,
-    y: 8219.470956783463,
-    rotation: -1
 }
     },
     {
@@ -1158,40 +1083,6 @@ const projects = [
 }
     },
     {
-        id: "film",
-        image: "roll1-kodak400-30.webp",
-
-        metadata: {
-            name: "Colorado, Kodak 400",
-            type: "Photography",
-            tools: ["Canon AE-1"],
-            year: "2023"
-        },
-        transform: {
-    scale: 683.5927332823989,
-    x: 7077.891509742552,
-    y: 3675.4438046726245,
-    rotation: 0
-}
-    },
-    {
-        id: "film",
-        image: "roll1-kodak400-31.webp",
-
-        metadata: {
-            name: "Colorado, Kodak 400",
-            type: "Photography",
-            tools: ["Canon AE-1"],
-            year: "2023"
-        },
-        transform: {
-    scale: 670.6517889883869,
-    x: 5733.107773841953,
-    y: 3672.724564330919,
-    rotation: 0
-}
-    },
-    {
         id: "snappingdogs",
         image: "snappingdogs_wordmarks.webp",
 
@@ -1311,23 +1202,6 @@ const projects = [
 }
     },
     {
-        id: "tattoo_flash",
-        image: "sheet_test_03.webp",
-
-        metadata: {
-            name: "Sheet Test 03",
-            type: "Painting",
-            tools: ["Oil Paint on Canvas"],
-            year: "2024"
-        },
-        transform: {
-    scale: 300,
-    x: 8247.247571451213,
-    y: 8295.918738720104,
-    rotation: -1
-}
-    },
-    {
         id: "oil_paintings",
         image: "sunflower.png",
 
@@ -1377,5 +1251,50 @@ const projects = [
     y: 5700.919207513263,
     rotation: -1
 }
+    },
+    {
+        id: "fleur", image: "fleur_00.jpg",
+        metadata: { name: "Fleur 00" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "fleur", image: "fleur_02.jpg",
+        metadata: { name: "Fleur 02" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "fleur", image: "fleur_spread_1_final.png",
+        metadata: { name: "Fleur spread 1" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "fleur", image: "fleur_spread_2_final.png",
+        metadata: { name: "Fleur spread 2" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "photobook", image: "cover_01.png",
+        metadata: { name: "PhotoBook cover" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "photobook", image: "pg1-2.png",
+        metadata: { name: "PhotoBook pages 1-2" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "photobook", image: "pg3-4.png",
+        metadata: { name: "PhotoBook pages 3-4" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "photobook", image: "pg5-6.png",
+        metadata: { name: "PhotoBook pages 5-6" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "photobook", image: "pg7-8.png",
+        metadata: { name: "PhotoBook pages 7-8" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
     },
 ];
