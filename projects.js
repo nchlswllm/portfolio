@@ -1273,6 +1273,31 @@ const projects = [
         transform: { scale: 400, x: 0, y: 0, rotation: 0 }
     },
     {
+        id: "empty", image: "empty_cover.png",
+        metadata: { name: "We're Feeling Quite Empty cover" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "empty", image: "pg1-2_empty.png",
+        metadata: { name: "We're Feeling Quite Empty pages 1–2" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "empty", image: "pg3-4_empty.png",
+        metadata: { name: "We're Feeling Quite Empty pages 3–4" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "empty", image: "pg5-6_empty.png",
+        metadata: { name: "We're Feeling Quite Empty pages 5–6" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
+        id: "empty", image: "pg7-8_empty.png",
+        metadata: { name: "We're Feeling Quite Empty pages 7–8" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
         id: "photobook", image: "cover_01.png",
         metadata: { name: "PhotoBook cover" },
         transform: { scale: 400, x: 0, y: 0, rotation: 0 }

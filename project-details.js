@@ -3,7 +3,7 @@
 // Optional layout settings: order (filenames), layout: "single", compact (filenames),
 // and focal: { image, left: [filenames], right: [filenames] }.
 const projectIndexOrder = [
-    "fleur", "photobook", "offprint_concept", "poster_design", "halfway_crooks",
+    "fleur", "empty", "photobook", "offprint_concept", "poster_design", "halfway_crooks",
     "run_club", "album_covers", "sketchbook", "oil_paintings", "boeven",
     "akira", "helix_motors", "yoshitomo_nara"
 ];
@@ -17,6 +17,20 @@ const projectDetails = {
             ["fleur_00.jpg", "fleur_02.jpg"],
             ["fleur_spread_1_final.png"],
             ["fleur_spread_2_final.png"]
+        ]
+    },
+    empty: {
+        title: "We're Feeling Quite Empty",
+        year: "2026",
+        layout: "viewport-rows",
+        rowWidths: { 1: .357, 2: .595, 3: .595, 4: .595, 5: .595 },
+        mobileRowWidths: { 1: .6 },
+        rows: [
+            ["empty_cover.png"],
+            ["pg1-2_empty.png"],
+            ["pg3-4_empty.png"],
+            ["pg5-6_empty.png"],
+            ["pg7-8_empty.png"]
         ]
     },
     photobook: {

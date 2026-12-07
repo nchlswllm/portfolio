@@ -43,6 +43,8 @@
 
     function makePicture(image, position) {
         const dimensions = imageManifest[image.image];
+        const version = dimensions?.srcKey ? `?v=${encodeURIComponent(dimensions.srcKey)}` : "";
+        const originalUrl = `images/${encodeURIComponent(image.image)}${version}`;
         const picture = document.createElement("picture");
         picture.className = "gallery-image";
         if (detailsFor(image.id).trimTopImages?.includes(image.image)) picture.classList.add("gallery-image-trim-top");
@@ -59,16 +61,16 @@
                 const source = document.createElement("source");
                 source.type = `image/${format}`;
                 source.srcset = dimensions.tiers.map(width =>
-                    `images/opt/${encodeURIComponent(dimensions.base)}-${width}.${format} ${width}w`
+                    `images/opt/${encodeURIComponent(dimensions.base)}-${width}.${format}${version} ${width}w`
                 ).join(", ");
                 picture.append(source);
             }
         }
-        img.src = `images/${encodeURIComponent(image.image)}`;
+        img.src = originalUrl;
         img.addEventListener("error", () => {
             if (picture.querySelector("source")) {
                 picture.querySelectorAll("source").forEach(source => source.remove());
-                img.src = `images/${encodeURIComponent(image.image)}`;
+                img.src = originalUrl;
             }
         });
         picture.append(img);
@@ -101,13 +103,15 @@
                 ...(details.rows || []).flat(Infinity),
                 ...pictures.map(item => item.filename)
             ].filter(Boolean))];
-            for (const name of names) {
+            for (const [position, name] of names.entries()) {
                 const item = byName.get(name);
                 if (!item) continue;
                 item.picture.removeAttribute("style");
-                sizePicture(item, 1, width);
+                const fraction = details.mobileRowWidths?.[position + 1] ?? 1;
+                sizePicture(item, fraction, width);
                 const row = document.createElement("div");
                 row.className = "gallery-row";
+                if (fraction < 1) row.style.justifyContent = "center";
                 row.append(item.picture);
                 fragment.append(row);
             }
