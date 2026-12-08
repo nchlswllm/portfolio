@@ -894,6 +894,12 @@ const projects = [
 }
     },
     {
+        id: "feel",
+        image: "feel_mockup.png",
+        metadata: { name: "Feel mockup" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
         id: "akira",
         image: "pg2_3_Akira.webp",
 
