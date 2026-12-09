@@ -900,6 +900,12 @@ const projects = [
         transform: { scale: 400, x: 0, y: 0, rotation: 0 }
     },
     {
+        id: "a_collection_made_with_love",
+        image: "a_collectionmadewithlove.png",
+        metadata: { name: "A Collection, Made with Love" },
+        transform: { scale: 400, x: 0, y: 0, rotation: 0 }
+    },
+    {
         id: "akira",
         image: "pg2_3_Akira.webp",
 

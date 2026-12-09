@@ -668,6 +668,18 @@
     ],
     "srcKey": "13296289:1796711488673"
   },
+  "a_collectionmadewithlove.png": {
+    "base": "a_collectionmadewithlove",
+    "w": 8550,
+    "h": 5346,
+    "tiers": [
+      416,
+      800,
+      1600,
+      3200
+    ],
+    "srcKey": "32081861:1796795166712"
+  },
   "pg2_3_Akira.webp": {
     "base": "pg2_3_Akira",
     "w": 5302,

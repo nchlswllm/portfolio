@@ -3,12 +3,19 @@
 // Optional layout settings: order (filenames), layout: "single", compact (filenames),
 // and focal: { image, left: [filenames], right: [filenames] }.
 const projectIndexOrder = [
-    "fleur", "empty", "photobook", "offprint_concept", "feel", "poster_design", "halfway_crooks",
+    "fleur", "empty", "photobook", "offprint_concept", "feel", "a_collection_made_with_love",
+    "poster_design", "halfway_crooks",
     "run_club", "album_covers", "sketchbook", "oil_paintings", "boeven",
     "akira", "helix_motors", "yoshitomo_nara"
 ];
 const projectDetails = {
     feel: { title: "Feel", showCaption: false, rowWidths: { 1: .8 }, mobileRowWidths: { 1: .8 } },
+    a_collection_made_with_love: {
+        title: "A Collection, Made with Love",
+        year: "2026",
+        rowWidths: { 1: .8 },
+        mobileRowWidths: { 1: .8 }
+    },
     fleur: {
         title: "Fleur", caption: "A concept book featuring original illustrations and layout design by Nicholas Miller, 2026.",
         layout: "viewport-rows", rowsOnMobile: true,
