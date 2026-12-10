@@ -9,7 +9,13 @@ const projectIndexOrder = [
     "akira", "helix_motors", "yoshitomo_nara"
 ];
 const projectDetails = {
-    feel: { title: "Feel", showCaption: false, rowWidths: { 1: .8 }, mobileRowWidths: { 1: .8 } },
+    feel: {
+        title: "Feel",
+        year: "2026",
+        caption: "Feel, a concept book cover, 2026",
+        rowWidths: { 1: .8 },
+        mobileRowWidths: { 1: .8 }
+    },
     in_passing: {
         title: "In Passing",
         year: "2026",
@@ -20,6 +26,7 @@ const projectDetails = {
     a_collection_made_with_love: {
         title: "A Collection, Made with Love",
         year: "2026",
+        caption: "A Collection, Made with Love, a photobook cover, 2026",
         rowWidths: { 1: .8 },
         mobileRowWidths: { 1: .8 }
     },
