@@ -613,6 +613,18 @@ const imageManifest = {
     ],
     "srcKey": "13296289:1796711488673"
   },
+  "inpassingpng.png": {
+    "base": "inpassingpng",
+    "w": 4961,
+    "h": 3508,
+    "tiers": [
+      416,
+      800,
+      1600,
+      3200
+    ],
+    "srcKey": "25953307:1796880684766"
+  },
   "a_collectionmadewithlove.png": {
     "base": "a_collectionmadewithlove",
     "w": 8550,

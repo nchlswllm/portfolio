@@ -3,13 +3,20 @@
 // Optional layout settings: order (filenames), layout: "single", compact (filenames),
 // and focal: { image, left: [filenames], right: [filenames] }.
 const projectIndexOrder = [
-    "fleur", "empty", "photobook", "offprint_concept", "feel", "a_collection_made_with_love",
+    "fleur", "empty", "photobook", "offprint_concept", "feel", "in_passing", "a_collection_made_with_love",
     "poster_design", "halfway_crooks",
     "run_club", "album_covers", "sketchbook", "oil_paintings", "boeven",
     "akira", "helix_motors", "yoshitomo_nara"
 ];
 const projectDetails = {
     feel: { title: "Feel", showCaption: false, rowWidths: { 1: .8 }, mobileRowWidths: { 1: .8 } },
+    in_passing: {
+        title: "In Passing",
+        year: "2026",
+        caption: "Concept spread for “In Passing,” a poem by Lisel Mueller, 2026.",
+        rowWidths: { 1: .8 },
+        mobileRowWidths: { 1: .8 }
+    },
     a_collection_made_with_love: {
         title: "A Collection, Made with Love",
         year: "2026",
